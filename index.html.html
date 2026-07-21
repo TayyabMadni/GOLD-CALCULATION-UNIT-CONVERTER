@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Calculation & Unit Converter</title>
+    <style>
+        /* 🌟 PREMIUM MULTI-THEME ROOT ENGINE SCHEMA */
+        :root {
+            /* Default Light Pearl Gold Mode Display Styles */
+            --bg-dark: #f5f5f7;
+            --card-bg: #ffffff;
+            --input-bg: #eaeaea;
+            --text-light: #1c1c1e;
+            --text-muted: #6e6e73;
+            --border-gold: rgba(179, 135, 40, 0.35);
+            --gold-grad: linear-gradient(135deg, #A67C1E, #D4AF37, #B38728, #AA7A1E);
+            --accent-green: #00875a;
+            --accent-red: #de350b;
+        }
+
+        /* Dynamic Luxury Dark Theme Activation Schema */
+        body.dark-theme {
+            --bg-dark: #0a0a0a;
+            --card-bg: #141414;
+            --input-bg: #1e1e1e;
+            --text-light: #ffffff;
+            --text-muted: #8c8c8c;
+            --border-gold: rgba(212, 175, 55, 0.25);
+            --gold-grad: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7);
+            --accent-green: #00ffcc;
+            --accent-red: #ff4d4d;
+        }
+
+        body.urdu-mode {
+            direction: rtl;
+            text-align: right;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        body {
+            background-color: #e5e5e5;
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        body.dark-theme {
+            background-color: #000000;
+        }
+
+        /* 🌟 AIRTIGHT TABS SWITCHER LEAK OVERRIDE FIX */
+        .tab-content {
+            padding: 15px;
+            flex: 1;
+            display: none !important; /* Force hide all templates by default standard */
+        }
+
+        .tab-content.active {
+            display: block !important; /* Render explicitly active routes visible */
+        }
+        /* 🌟 SPLASH SCREEN LOGO OVERLAY ANIMATION DESIGN */
+        #app-splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .splash-logo-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-diamond-outer {
+            width: 85px;
+            height: 85px;
+            border: 4px solid transparent;
+            border-image: linear-gradient(135deg, #BF953F, #B38728) 1;
+            transform: rotate(45deg);
+            position: absolute;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+
+        .logo-inner-m {
+            font-size: 38px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 2;
+            letter-spacing: -1px;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: rotate(45deg) scale(1); opacity: 0.8; }
+            50% { transform: rotate(45deg) scale(1.05); opacity: 1; box-shadow: 0 0 30px rgba(212, 175, 55, 0.5); }
+            100% { transform: rotate(45deg) scale(1); opacity: 0.8; }
+        }
+
+        .splash-loader-bar {
+            width: 160px;
+            height: 3px;
+            background: #111;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .splash-progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #BF953F, #FCF6BA);
+            animation: fill-progress 2.2s forwards cubic-bezier(0.1, 0.8, 0.1, 1);
+        }
+
+        @keyframes fill-progress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* 🌟 MAIN APP BOXED STRUCTURAL STYLES */
+        .app-container {
+            width: 100%;
+            max-width: 460px;
+            background: var(--bg-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding-bottom: 85px;
+            border-left: 1px solid #d1d1d6;
+            border-right: 1px solid #d1d1d6;
+        }
+        
+        body.dark-theme .app-container {
+            border-left-color: #111;
+            border-right-color: #111;
+        }
+
+        .app-header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 15px;
+            text-align: center;
+        }
+
+        .app-header h1 {
+            background: var(--gold-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 22px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+        }
+
+        .app-header p {
+            color: var(--text-muted);
+            font-size: 11px;
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid #e5e5ea;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+        
+        body.dark-theme .section-card {
+            border-color: #222;
+            box-shadow: none;
+        }
+
+        .section-title {
+            font-size: 13px;
+            color: #A67C1E;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #f2f2f7;
+            padding-bottom: 4px;
+        }
+        
+        body.dark-theme .section-title {
+            border-bottom-color: #222;
+            color: #BF953F;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid #d1d1d6;
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 14px;
+            outline: none;
+        }
+        
+        body.dark-theme input, body.dark-theme select {
+            border-color: #2c2c2c;
+        }
+
+        input:focus, select:focus {
+            border-color: #BF953F;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+        }
+
+        .mode-selector {
+            display: flex;
+            background: var(--input-bg);
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 15px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .mode-btn.active {
+            background: var(--gold-grad);
+            color: #000;
+        }
+
+        .result-box {
+            background: #fafafa;
+            border-radius: 10px;
+            padding: 12px;
+            margin-top: 10px;
+            border-left: 3px solid #A67C1E;
+        }
+        
+        body.dark-theme .result-box {
+            background: #1a1a1a;
+            border-left-color: #BF953F;
+        }
+
+        .result-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .result-line:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #fffcf4, #fdf8eb);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        body.dark-theme .summary-card {
+            background: linear-gradient(135deg, #1e1a10, #111111);
+        }
+
+        .summary-title {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .summary-amount {
+            font-size: 26px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .amount-take { color: var(--accent-green); }
+        .amount-give { color: var(--accent-red); }
+
+        /* 🌟 VIP HISTORY CARD DECORATIONS */
+        .history-item-card {
+            background: var(--input-bg);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .history-delete-btn {
+            background: transparent;
+            border: none;
+            color: var(--accent-red);
+            font-size: 14px;
+            cursor: pointer;
+            padding: 0 4px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 460px;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-gold);
+            display: flex;
+            height: 65px;
+            z-index: 100;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .nav-item.active {
+            background: rgba(179, 135, 40, 0.06);
+            color: #A67C1E;
+        }
+        
+        body.dark-theme .nav-item.active {
+            background: rgba(212, 175, 55, 0.06);
+            color: #BF953F;
+        }
+
+        .nav-item span {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app-splash-screen">
+    <div class="splash-logo-container">
+        <div class="logo-diamond-outer"></div>
+        <div class="logo-inner-m">GC</div>
+    </div>
+    <h1>GOLD CALCULATION & UNIT CONVERTER</h1>
+    <p style="color: #666; font-size: 11px; margin-top: 4px; letter-spacing: 1px;">PREMIUM GOLD VALUATION PLATFORM</p>
+    <div class="splash-loader-bar"><div class="splash-progress-fill"></div></div>
+</div>
+
+<div class="app-container">
+    <div class="app-header">
+        <h1>GOLD CALCULATION & UNIT CONVERTER</h1>
+        <p id="topAppSubtitle">Sarafah Pro Enterprise Calculator</p>
+    </div>
+    <!-- 🧾 TAB 1: MAIN COUNTER SCREEN -->
+    <div id="screen-counter" class="tab-content active">
+        
+        <!-- 1. Gold Rate & Purity Engine -->
+        <div class="section-card">
+            <div class="section-title" data-en="1. Rate & Purity Engine" data-ur="1۔ ریٹ اور پیورٹی انجن">1. Rate & Purity Engine</div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label data-en="24K Base Rate (Tola)" data-ur="24K خالص ریٹ (تولہ)">24K Base Rate (Tola)</label>
+                    <input type="number" onwheel="this.blur()" id="baseRate24K" placeholder="Enter Gold Rate" oninput="runMasterLogic()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                </div>
+                <div class="form-group">
+                    <label data-en="Selected Karat" data-ur="منتخب کیرٹ">Selected Karat</label>
+                    <select id="selectedKarat" onchange="runMasterLogic()">
+                        <option value="24" selected>24K</option>
+                        <option value="22">22K</option>
+                        <option value="21">21K</option>
+                        <option value="18">18K</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label data-en="Effective Karat Rate (Rs.)" data-ur="لاگو کیرٹ ریٹ (روپے)">Effective Karat Rate (Rs.)</label>
+                <input type="text" id="effectiveRateText" style="color: var(--accent-green); font-weight: bold; background: rgba(0,0,0,0.03);" readonly>
+            </div>
+        </div>
+
+        <!-- 2. Counter Mode Selection Selector Switches -->
+        <div class="section-card">
+            <div class="section-title" data-en="2. Counter Mode Selection" data-ur="2۔ کاؤنٹر موڈ سلیکشن">2. Counter Mode Selection</div>
+            <div class="mode-selector">
+                <button id="btnModeSell" class="mode-btn active" onclick="setModeState('sell')" data-en="New Purchase" data-ur="نئی خریداری">New Purchase</button>
+                <button id="btnModeReturn" class="mode-btn" onclick="setModeState('return')" data-en="Old Gold Return" data-ur="پرانا سونا واپسی">Old Gold Return</button>
+            </div>
+            
+            <!-- Dynamic Section: Selling Input Fields -->
+            <div id="panel-selling">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label data-en="Weight Type" data-ur="وزن کی قسم">Weight Type</label>
+                        <select id="sellWeightType" onchange="toggleWeightInputs('sell')">
+                            <option value="tola" data-en="Tola / Masha / Ratti" data-ur="تولہ / ماشہ / رتی">Tola / Masha / Ratti</option>
+                            <option value="grams" selected data-en="Pure Grams" data-ur="خالص گرام">Pure Grams</option>
+                        </select>
+                    </div>
+                    <div id="sellGramsBox" class="form-group">
+                        <label data-en="Grams Weight" data-ur="گرام وزن">Grams Weight</label>
+                        <input type="number" onwheel="this.blur()" id="sellGramsInput" value="0" step="0.001" oninput="runMasterLogic()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                    </div>
+                </div>
+
+                <div id="sellTolaGroup" class="grid-3" style="display: none;">
+                    <div class="form-group">
+                        <label data-en="Tola" data-ur="تولہ">Tola</label>
+                        <input type="number" onwheel="this.blur()" id="sellTola" value="0" oninput="runMasterLogic()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Masha" data-ur="ماشہ">Masha</label>
+                        <input type="number" onwheel="this.blur()" id="sellMasha" value="0" oninput="runMasterLogic()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Ratti" data-ur="رتی">Ratti</label>
+                        <input type="number" onwheel="this.blur()" id="sellRatti" value="0" step="0.1" oninput="runMasterLogic()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label data-en="Labor Type" data-ur="مزدوری کی قسم">Labor Type</label>
+                        <select id="laborType" onchange="runMasterLogic()">
+                            <option value="perTola" selected data-en="Per Tola Labor" data-ur="فی تولہ مزدوری">Per Tola Labor</option>
+                            <option value="total" data-en="Total Lumpsum" data-ur="کل مٹھی مزدوری">Total Lumpsum</option>
+                            <option value="perGram" data-en="Per Gram Labor" data-ur="فی گرام مزدوری">Per Gram Labor</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label data-en="Labor Amount (Rs.)" data-ur="رقم مزدوری (روپے)">Labor Amount (Rs.)</label>
+                        <input type="number" onwheel="this.blur()" id="laborInput" value="0" oninput="runMasterLogic()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                    </div>
+                </div>
+
+                <div class="result-box">
+                    <div class="result-line"><span data-en="Net Weight:" data-ur="خالص وزن:">Net Weight:</span><strong id="lblSellNetWeight">0.000 g (0.000 Tola)</strong></div>
+                    <div class="result-line" style="flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 5px;">
+                        <span data-en="Net Weight Breakdown:" data-ur="وزن کی تفصیل:">Net Weight Breakdown:</span>
+                        <div id="lblSellBreakdown" style="width: 100%; text-align: right; color: var(--accent-green); font-weight: bold; font-size: 13px; line-height: 1.6;">-</div>
+                    </div>
+                    <div class="result-line" style="border-top:1px dashed rgba(0,0,0,0.1); padding-top:4px; margin-top:4px;">
+                        <span data-en="Gold Price:" data-ur="سونے کی قیمت:">Gold Price:</span><span id="lblSellGoldPrice">Rs. 0</span>
+                    </div>
+                    <div class="result-line"><span data-en="Total Labor:" data-ur="کل مزدوری:">Total Labor:</span><span id="lblSellTotalLabor">Rs. 0</span></div>
+                </div>
+            </div>
+            <!-- Dynamic Section: Return Input Fields with Dual-Mode Setup -->
+            <div id="panel-return" style="display: none;">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label data-en="Weight Type" data-ur="وزن کی قسم">Weight Type</label>
+                        <select id="retWeightType" onchange="toggleWeightInputs('ret')">
+                            <option value="tola" data-en="Tola / Masha / Ratti" data-ur="تولہ / ماشہ / رتی">Tola / Masha / Ratti</option>
+                            <option value="grams" selected data-en="Pure Grams" data-ur="خالص گرام">Pure Grams</option>
+                        </select>
+                    </div>
+                    <div id="retGramsBox" class="form-group">
+                        <label data-en="Grams Weight" data-ur="گرام وزن">Grams Weight</label>
+                        <input type="number" onwheel="this.blur()" id="retGramsInput" value="0" step="0.001" oninput="runMasterLogic()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                    </div>
+                </div>
+
+                <div id="retTolaGroup" class="grid-3" style="display: none;">
+                    <div class="form-group">
+                        <label data-en="Tola" data-ur="تولہ">Tola</label>
+                        <input type="number" onwheel="this.blur()" id="retTola" value="0" oninput="runMasterLogic()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Masha" data-ur="ماشہ">Masha</label>
+                        <input type="number" onwheel="this.blur()" id="retMasha" value="0" oninput="runMasterLogic()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Ratti" data-ur="رتی">Ratti</label>
+                        <input type="number" onwheel="this.blur()" id="retRatti" value="0" step="0.1" oninput="runMasterLogic()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                    </div>
+                </div>
+
+                <!-- Sub-Mode Toggle Selector Buttons for Return Deduction Method -->
+                <div class="form-group">
+                    <label data-en="Deduction Method" data-ur="کاٹ کا طریقہ">Deduction Method</label>
+                    <div class="mode-selector" style="margin-bottom: 5px;">
+                        <button id="btnDeductDesi" class="mode-btn active" onclick="setDeductionMethod('desi')" style="font-size:12px; padding:6px;" data-en="Masha / Ratti" data-ur="ماشہ / رتی">Masha / Ratti</button>
+                        <button id="btnDeductKarat" class="mode-btn" onclick="setDeductionMethod('karat')" style="font-size:12px; padding:6px;" data-en="Karat" data-ur="کیرٹ">Karat</button>
+                    </div>
+                </div>
+
+                <!-- Desi Mode Inputs -->
+                <div id="boxDeductDesi" class="grid-2">
+                    <div class="form-group">
+                        <label data-en="Masha Kaat" data-ur="ماشہ کاٹ">Masha Kaat</label>
+                        <input type="number" onwheel="this.blur()" id="retDeductMasha" value="0" oninput="runMasterLogic()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Ratti Kaat" data-ur="رتی کاٹ">Ratti Kaat</label>
+                        <input type="number" onwheel="this.blur()" id="retDeductRatti" value="0" step="0.1" oninput="runMasterLogic()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                    </div>
+                </div>
+
+                <!-- Karat Mode Input -->
+                <div id="boxDeductKarat" class="form-group" style="display: none;">
+                    <label data-en="Return Gold Purity" data-ur="واپسی سونے کی پیورٹی">Return Gold Purity</label>
+                    <select id="returnKaratDropdown" onchange="runMasterLogic()">
+                        <option value="24" selected>24K</option><option value="23">23K</option><option value="22">22K</option><option value="21">21K</option><option value="20">20K</option><option value="19">19K</option><option value="18">18K</option><option value="17">17K</option><option value="16">16K</option><option value="15">15K</option><option value="14">14K</option><option value="13">13K</option><option value="12">12K</option><option value="11">11K</option><option value="10">10K</option><option value="9">9K</option><option value="8">8K</option><option value="7">7K</option><option value="6">6K</option><option value="5">5K</option><option value="4">4K</option><option value="3">3K</option><option value="2">2K</option><option value="1">1K</option>
+                    </select>
+                </div>
+
+                <div class="result-box" style="border-left-color: var(--accent-red);">
+                    <div class="result-line">
+                        <span data-en="Gross Weight:" data-ur="کل وزن:">Gross Weight:</span>
+                        <strong id="lblRetGrossWeight">0.000 g</strong>
+                    </div>
+                    <div class="result-line">
+                        <span data-en="Gold Impurity:" data-ur="سونا ملاوٹ / کاٹ:">Gold Impurity:</span>
+                        <strong id="lblRetDeductionWeight" style="color: var(--accent-red);">0.000 g (0 Ratti Per Tola)</strong>
+                    </div>
+                    <div class="result-line">
+                        <span data-en="Net Pure Weight:" data-ur="صاف خالص وزن:">Net Pure Weight:</span>
+                        <strong id="lblRetPureWeight" style="color:var(--accent-green)">0.000 g (0.000 Tola)</strong>
+                    </div>
+                    <div class="result-line" style="flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 5px;">
+                        <span data-en="Net Weight Breakdown:" data-ur="وزن کی تفصیل:">Net Weight Breakdown:</span>
+                        <div id="lblRetBreakdown" style="width: 100%; text-align: right; color: var(--accent-green); font-weight: bold; font-size: 13px; line-height: 1.6;">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <span class="summary-title" id="lblFinalSummaryTitle" data-en="TOTAL BALANCE" data-ur="کل رقم">TOTAL BALANCE</span>
+            <div class="summary-amount amount-take" id="lblFinalSummaryAmount">Rs. 0</div>
+        </div>
+    </div>
+    <!-- 🛍️ TAB 2: NEW BUDGET BUYER REVERSE ENGINE SCREEN (100% INDEPENDENT) -->
+    <div id="screen-buyer" class="tab-content">
+        <div class="section-card">
+            <div class="section-title" data-en="Budget Buyer Engine" data-ur="بجٹ بائر ریورس انجن">Budget Buyer Engine</div>
+            
+            <!-- 🌟 Dedicated Gold Rate & Karat Filters for Buyer Tab -->
+            <div class="grid-2" style="margin-bottom: 12px; border-bottom: 1px dashed rgba(0,0,0,0.1); padding-bottom: 12px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label data-en="PKR 24K Base Rate (Tola)" data-ur="پاکستانی 24K خالص ریٹ (تولہ)">PKR 24K Base Rate (Tola)</label>
+                    <input type="number" onwheel="this.blur()" id="buyerBaseRate24K" placeholder="Enter Gold Rate" oninput="runBuyerReverseMatrix()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label data-en="Desired Gold Karat" data-ur="مطلوبہ سونے کا کیرٹ">Desired Gold Karat</label>
+                    <select id="buyerSelectedKarat" onchange="runBuyerReverseMatrix()">
+                        <option value="24" selected>24K</option>
+                        <option value="22">22K</option>
+                        <option value="21">21K</option>
+                        <option value="18">18K</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Currency & Cash Budget Controls -->
+            <div class="grid-2">
+                <div class="form-group">
+                    <label data-en="Select Budget Currency" data-ur="بجٹ کرنسی منتخب کریں">Select Budget Currency</label>
+                    <select id="buyerCurrency" onchange="handleBuyerCurrencyChange()">
+                        <option value="PKR">PKR (Rs.)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="CNY">CNY (¥)</option>
+                        <option value="AUD">AUD ($)</option>
+                        <option value="SAR">SAR (SR)</option>
+                        <option value="AED">AED (Dh)</option>
+                        <option value="INR">INR (₹)</option>
+                    </select>
+                    <!-- 🌟 NEW: inline manual rate override — default shows live API rate, type over it to overwrite (just like the gold rate) -->
+                    <div style="display:flex; align-items:center; gap:6px; margin-top:6px;">
+                        <input type="number" onwheel="this.blur()" id="buyerFxRateOverride" placeholder="Rate (PKR)" style="flex:1; font-size:12px; padding:9px 10px;" oninput="applyFxOverrideGeneric('buyerCurrency','buyerFxRateOverride','buyerFxRateTag', runBuyerReverseMatrix)" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                        <button type="button" onclick="resetFxOverrideGeneric('buyerCurrency','buyerFxRateOverride','buyerFxRateTag', runBuyerReverseMatrix)" title="Reset to Live Rate" style="padding:9px 11px; border:none; border-radius:8px; background:var(--input-bg); color:var(--text-muted); font-size:12px; cursor:pointer;">↻</button>
+                    </div>
+                    <div id="buyerFxRateTag" style="font-size:10px; margin-top:3px; font-weight:600;"></div>
+                </div>
+                <div class="form-group">
+                    <label data-en="Total Cash Budget" data-ur="کل نقد بجٹ رقم">Total Cash Budget</label>
+                    <input type="number" onwheel="this.blur()" id="buyerCashBudget" placeholder="Enter Budget" oninput="runBuyerReverseMatrix()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                </div>
+            </div>
+            
+            <div class="result-box" style="border-left-color: var(--accent-green);">
+                <div class="result-line"><span data-en="Affordable Weight (Grams):" data-ur="بجٹ میں آنے والا وزن (گرام):">Affordable Weight (Grams):</span><strong id="lblBuyerGrams">0.000 g</strong></div>
+                <div class="result-line" style="flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 5px;">
+                    <span data-en="Affordable Weight Breakdown:" data-ur="بجٹ وزن کی روایتی تفصیل:">Affordable Weight Breakdown:</span>
+                    <div id="lblBuyerBreakdown" style="width: 100%; text-align: right; color: var(--accent-green); font-weight: bold; font-size: 13px; line-height: 1.6;">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 💱 TAB 3: TWO-WAY LIVE CURRENCY SARAFAH CONVERTER SCREEN -->
+    <div id="screen-exchange" class="tab-content">
+        <div class="section-card">
+            <div class="section-title" data-en="Sarafah Currency Exchange" data-ur="صرافہ کرنسی ایکسچینج">Sarafah Currency Exchange</div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label data-en="Source Currency" data-ur="منتقل ہونے والی کرنسی">Source Currency</label>
+                   <select id="exSourceCurrency" onchange="handleExSourceCurrencyChange()">
+    <option value="PKR" selected>PKR (Rs.)</option>
+    <option value="USD">USD ($)</option>
+    <option value="GBP">GBP (£)</option>
+    <option value="CNY">CNY (¥)</option>
+    <option value="AUD">AUD ($)</option>
+    <option value="SAR">SAR (SR)</option>
+    <option value="AED">AED (Dh)</option>
+    <option value="INR">INR (₹)</option>
+</select>
+                    <!-- 🌟 NEW: inline manual rate override for source currency -->
+                    <div style="display:flex; align-items:center; gap:6px; margin-top:6px;">
+                        <input type="number" onwheel="this.blur()" id="exSourceFxRateOverride" placeholder="Rate (PKR)" style="flex:1; font-size:12px; padding:9px 10px;" oninput="applyFxOverrideGeneric('exSourceCurrency','exSourceFxRateOverride','exSourceFxRateTag', runSarafahExchangeMatrix)" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                        <button type="button" onclick="resetFxOverrideGeneric('exSourceCurrency','exSourceFxRateOverride','exSourceFxRateTag', runSarafahExchangeMatrix)" title="Reset to Live Rate" style="padding:9px 11px; border:none; border-radius:8px; background:var(--input-bg); color:var(--text-muted); font-size:12px; cursor:pointer;">↻</button>
+                    </div>
+                    <div id="exSourceFxRateTag" style="font-size:10px; margin-top:3px; font-weight:600;"></div>
+                </div>
+                <div class="form-group">
+                    <label data-en="Target Currency" data-ur="حاصل ہونے والی کرنسی">Target Currency</label>
+                   <select id="exTargetCurrency" onchange="handleExTargetCurrencyChange()">
+    <option value="USD" selected>USD ($)</option>
+    <option value="PKR">PKR (Rs.)</option>
+    <option value="GBP">GBP (£)</option>
+    <option value="CNY">CNY (¥)</option>
+    <option value="AUD">AUD ($)</option>
+    <option value="SAR">SAR (SR)</option>
+    <option value="AED">AED (Dh)</option>
+    <option value="INR">INR (₹)</option>
+</select>
+                    <!-- 🌟 NEW: inline manual rate override for target currency -->
+                    <div style="display:flex; align-items:center; gap:6px; margin-top:6px;">
+                        <input type="number" onwheel="this.blur()" id="exTargetFxRateOverride" placeholder="Rate (PKR)" style="flex:1; font-size:12px; padding:9px 10px;" oninput="applyFxOverrideGeneric('exTargetCurrency','exTargetFxRateOverride','exTargetFxRateTag', runSarafahExchangeMatrix)" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+                        <button type="button" onclick="resetFxOverrideGeneric('exTargetCurrency','exTargetFxRateOverride','exTargetFxRateTag', runSarafahExchangeMatrix)" title="Reset to Live Rate" style="padding:9px 11px; border:none; border-radius:8px; background:var(--input-bg); color:var(--text-muted); font-size:12px; cursor:pointer;">↻</button>
+                    </div>
+                    <div id="exTargetFxRateTag" style="font-size:10px; margin-top:3px; font-weight:600;"></div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label data-en="Exchange Amount Input" data-ur="ایکسچینج رقم کی مقدار">Exchange Amount Input</label>
+                <input type="number" onwheel="this.blur()" id="exAmountInput" placeholder="Enter Amount" oninput="runSarafahExchangeMatrix()" onfocus="clearZeroOnFocus(this)" onblur="restoreZeroOnBlur(this)">
+            </div>
+            <div class="result-box" style="border-left-color: #BF953F; background: rgba(0,0,0,0.01);">
+                <div class="result-line" style="font-size:15px;"><span data-en="Converted Value:" data-ur="تبدیل شدہ رقم:">Converted Value:</span><strong id="lblExResult" style="color:var(--accent-green);">0.00</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📜 TAB 4: VIP ACTIVE HISTORY STORAGE SCREEN -->
+    <div id="screen-history" class="tab-content">
+        <div class="section-card">
+            <div class="section-title" data-en="VIP Activity History Logs" data-ur="وی آئی پی ایکٹیویٹی ہسٹری لاگز">VIP Activity History Logs</div>
+            <div style="text-align: right; margin-bottom: 10px;">
+                <button onclick="wipeDatabaseLogTrace()" style="padding: 4px 10px; background: var(--accent-red); border: none; color: #fff; font-size: 11px; font-weight: bold; border-radius: 6px; cursor: pointer;" data-en="Clear All Logs" data-ur="تمام لاگز صاف کریں">Clear All Logs</button>
+            </div>
+            <div id="vip-history-cards-area" style="max-height: 400px; overflow-y: auto; line-height: 1.6;">
+                <!-- Table cards rows stream inside here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 📊 TAB 5: RATES CHART SCREEN -->
+    <div id="screen-rates" class="tab-content">
+        <div class="section-card">
+            <div class="section-title" data-en="Gold Purity Live Market Chart" data-ur="لائیو مارکیٹ کیرٹ ریٹ چارٹ">Gold Purity Live Market Chart</div>
+            <div class="result-box" style="border-left-color: #BF953F;">
+                <div class="result-line" style="padding:4px 0;"><span>24K:</span><strong id="chart24">Rs. 0</strong></div>
+                <div class="result-line" style="padding:4px 0;"><span>22K:</span><strong id="chart22">Rs. 0</strong></div>
+                <div class="result-line" style="padding:4px 0;"><span>21K:</span><strong id="chart21">Rs. 0</strong></div>
+                <div class="result-line" style="padding:4px 0;"><span>18K:</span><strong id="chart18">Rs. 0</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ⚙️ TAB 6: APP PREFERENCES SCREEN -->
+    <div id="screen-settings" class="tab-content">
+        <div class="section-card">
+            <div class="section-title" data-en="Application Interface Preferences" data-ur="ایپلی کیشن انٹرفیس سیٹنگز">Application Interface Preferences</div>
+            <div class="form-group">
+                <label data-en="Visual Theme Display" data-ur="ایپ کا تھیم ڈسپلے">Visual Theme Display</label>
+                <div class="mode-selector" style="margin-bottom: 0;">
+                    <button id="themeLightBtn" class="mode-btn active" onclick="switchSystemTheme('light')" data-en="Premium Light" data-ur="پریمیم لائٹ">Premium Light</button>
+                    <button id="themeDarkBtn" class="mode-btn" onclick="switchSystemTheme('dark')" data-en="Luxury Dark" data-ur="لگزری ڈارک">Luxury Dark</button>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label data-en="System Language Layout" data-ur="سسٹم کی زبان">System Language Layout</label>
+                <div class="mode-selector" style="margin-bottom: 0;">
+                    <button id="langEnBtn" class="mode-btn active" onclick="switchSystemLanguage('en')">English</button>
+                    <button id="langUrBtn" class="mode-btn" onclick="switchSystemLanguage('ur')">اردو (Urdu)</button>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 0; margin-top: 12px;">
+                <label data-en="Calculation Metal Type" data-ur="حساب کی دھات کی قسم">Calculation Metal Type</label>
+                <div class="mode-selector" style="margin-bottom: 0;">
+                    <button id="btnModeGold" class="mode-btn active" onclick="setMetalMode('gold')" data-en="Gold Calculation" data-ur="گولڈ حساب">Gold Calculation</button>
+                    <button id="btnModeSilver" class="mode-btn" onclick="setMetalMode('silver')" data-en="Silver Calculation" data-ur="چاندی حساب">Silver Calculation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fixed Bottom App Navigation Tabs (Upgraded with 5 Active Functional Icons) -->
+    <div class="bottom-nav">
+        <div id="btnTabCounter" class="nav-item active" onclick="switchActiveTab('screen-counter', this)">
+            <span> 🧾 </span><span data-en="Counter" data-ur="کاؤنٹر">Counter</span>
+        </div>
+        <div id="btnTabBuyer" class="nav-item" onclick="switchActiveTab('screen-buyer', this)">
+            <span> 🛍️ </span><span data-en="Buyer" data-ur="بائر انجن">Buyer</span>
+        </div>
+        <div id="btnTabExchange" class="nav-item" onclick="switchActiveTab('screen-exchange', this)">
+            <span> 💱 </span><span data-en="Exchange" data-ur="ایکسچینج">Exchange</span>
+        </div>
+        <div id="btnTabHistory" class="nav-item" onclick="switchActiveTab('screen-history', this)">
+            <span> 📜 </span><span data-en="History" data-ur="ہسٹری">History</span>
+        </div>
+        <div id="btnTabRates" class="nav-item" onclick="switchActiveTab('screen-rates', this)">
+            <span> 📊 </span><span data-en="Rates" data-ur="ریٹس">Rates</span>
+        </div>
+        <div id="btnTabSettings" class="nav-item" onclick="switchActiveTab('screen-settings', this)">
+            <span> ⚙️ </span><span data-en="Settings" data-ur="سیٹنگز">Settings</span>
+        </div>
+    </div>
+</div>
+<script>
+function _0x1a31(_0x51c98f,_0x3f704d){_0x51c98f=_0x51c98f-0xb1;const _0xe4bac9=_0xe4ba();let _0x1a31b9=_0xe4bac9[_0x51c98f];return _0x1a31b9;}const _0x1aea92=_0x1a31;(function(_0x41fe17,_0x1ddeac){const _0x29c360=_0x1a31,_0x2ce01d=_0x41fe17();while(!![]){try{const _0x404b9a=parseInt(_0x29c360(0x112))/0x1+parseInt(_0x29c360(0x113))/0x2*(parseInt(_0x29c360(0x13a))/0x3)+parseInt(_0x29c360(0x177))/0x4*(parseInt(_0x29c360(0xe1))/0x5)+parseInt(_0x29c360(0x17c))/0x6+parseInt(_0x29c360(0x167))/0x7*(parseInt(_0x29c360(0x148))/0x8)+parseInt(_0x29c360(0x18a))/0x9*(-parseInt(_0x29c360(0x134))/0xa)+-parseInt(_0x29c360(0xf9))/0xb;if(_0x404b9a===_0x1ddeac)break;else _0x2ce01d['push'](_0x2ce01d['shift']());}catch(_0x169bb5){_0x2ce01d['push'](_0x2ce01d['shift']());}}}(_0xe4ba,0x63088));let activeCounterMode=_0x1aea92(0x143),activeDeductionMethod='desi',currentThemeMode='light',currentLanguageLayout='en',activeMetalMode=_0x1aea92(0x10d);const G_CONV=11.664;let SARAFAH_FX_RATES={'PKR':0x1,'USD':277.75,'AED':75.62,'SAR':74.05,'GBP':351.4,'CNY':41.04,'AUD':178.2,'INR':3.32},automatedHistorySaveDebounceTimer=null,SARAFAH_FX_OVERRIDES={},SARAFAH_FX_LIVE_CACHE={'PKR':0x1,'USD':277.75,'AED':75.62,'SAR':74.05,'GBP':351.4,'CNY':41.04,'AUD':178.2,'INR':3.32};function updateFxOverrideTag(_0xf01b87,_0x49c868){const _0x1b5c02=_0x1aea92;let _0x46eced=document[_0x1b5c02(0x13d)](_0x49c868);if(!_0x46eced)return;let _0x23ea50=currentLanguageLayout==='ur';if(_0xf01b87===_0x1b5c02(0x16c)){_0x46eced['innerText']='';return;}SARAFAH_FX_OVERRIDES[_0xf01b87]?(_0x46eced[_0x1b5c02(0x103)]=_0x23ea50?_0x1b5c02(0x15e):_0x1b5c02(0xfc),_0x46eced[_0x1b5c02(0x128)]['color']=_0x1b5c02(0x14c)):(_0x46eced[_0x1b5c02(0x103)]=_0x23ea50?_0x1b5c02(0xed):_0x1b5c02(0x138),_0x46eced['style'][_0x1b5c02(0x11b)]=_0x1b5c02(0xf4));}function syncFxOverrideField(_0x7dda6b,_0x46be16,_0x3c00d6){const _0x2ff349=_0x1aea92;let _0xc00795=document[_0x2ff349(0x13d)](_0x7dda6b),_0x595ced=document[_0x2ff349(0x13d)](_0x46be16);if(!_0xc00795||!_0x595ced)return;let _0x2d28d1=_0xc00795['value'];_0x595ced[_0x2ff349(0xc7)]=_0x2d28d1===_0x2ff349(0x16c)?'':SARAFAH_FX_RATES[_0x2d28d1]||0x0,_0x595ced[_0x2ff349(0x175)]=_0x2d28d1===_0x2ff349(0x16c),updateFxOverrideTag(_0x2d28d1,_0x3c00d6);}function applyFxOverrideGeneric(_0x3c25ae,_0x3590cd,_0x7dd4a8,_0x1fac65){const _0x48d7d6=_0x1aea92;let _0x5d453c=document['getElementById'](_0x3c25ae)[_0x48d7d6(0xc7)];if(_0x5d453c===_0x48d7d6(0x16c))return;let _0x75d18c=parseFloat(document[_0x48d7d6(0x13d)](_0x3590cd)['value']);if(isNaN(_0x75d18c)||_0x75d18c<=0x0)return;SARAFAH_FX_RATES[_0x5d453c]=_0x75d18c,SARAFAH_FX_OVERRIDES[_0x5d453c]=!![],updateFxOverrideTag(_0x5d453c,_0x7dd4a8);if(typeof _0x1fac65===_0x48d7d6(0x19f))_0x1fac65();}function resetFxOverrideGeneric(_0x2622a2,_0x1f2980,_0x43f6ac,_0x480384){const _0x1679a2=_0x1aea92;let _0x64dc0a=document[_0x1679a2(0x13d)](_0x2622a2)[_0x1679a2(0xc7)];if(_0x64dc0a===_0x1679a2(0x16c))return;delete SARAFAH_FX_OVERRIDES[_0x64dc0a],SARAFAH_FX_RATES[_0x64dc0a]=SARAFAH_FX_LIVE_CACHE[_0x64dc0a]||SARAFAH_FX_RATES[_0x64dc0a],syncFxOverrideField(_0x2622a2,_0x1f2980,_0x43f6ac);if(typeof _0x480384==='function')_0x480384();}function handleBuyerCurrencyChange(){const _0x48c0c8=_0x1aea92;syncFxOverrideField(_0x48c0c8(0x15a),_0x48c0c8(0x188),_0x48c0c8(0x149)),runBuyerReverseMatrix();}function _0xe4ba(){const _0xf20263=['exTargetFxRateTag','var(--accent-green)','Gold','dark','واپسی\x20کاؤنٹر','placeholder','13644972wZtwmL','0\x20Ratti','btnModeSilver','✏️\x20Manual\x20Rate','CNY','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22history-item-card\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20style=\x22color:var(--text-muted);\x20font-size:10px;\x20display:block;\x22>[','chart21','retDeductRatti','Result','display','innerText','exSourceFxRateOverride','grams','7.90','laborType','summary-amount\x20amount-give','Silver\x20Purity\x20Live\x20Market\x20Chart','boxDeductKarat','now','silverUr','gold','Gold\x20Impurity:','filter','getItem','baseRate24K','543169bedvST','14Tforus','goldUr','Network\x20Offline\x20-\x20Operating\x20securely\x20on\x20Fawaz\x20Ahmed\x20premium\x20certified\x20fallback\x20cache\x20metrics.','Database\x20Background\x20Log\x20Commit\x20Deferred','کل\x20آنہ:\x20','\x20فی\x20تولہ','selectedKarat','keys','color','setAttribute','sar','round','#screen-buyer\x20label[data-en=\x22Desired\x20Gold\x20Karat\x22]','langUrBtn','0.000','\x20ماشہ','silverEn','#boxDeductKarat\x20label[data-en=\x22Return\x20Gold\x20Purity\x22]','Gold\x20Price:','themeLightBtn','USD','style','.tab-content','json','سونے\x20کی\x20قیمت:','gbp','\x20Tola','saraf_matrix_premium_db','FX\x20Exchange','stringify','سونا\x20ملاوٹ\x20/\x20کاٹ:','History\x20log\x20is\x20completely\x20empty.\x20Start\x20calculating\x20on\x20Counter\x20or\x20Buyer!','Old\x20Silver\x20Return','10PCYebq','desi','lblBuyerBreakdown','setItem','🔄\x20Live\x20API\x20Rate','goldEn','145185pDLaEL','transition','\x20g\x20(','getElementById','opacity\x200.5s\x20ease','perGram','.nav-item',')\x22>🗑️</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','tagName','sell','کرنسی\x20تبدیل','total','Return\x20Silver\x20Purity','کل\x20رتی:\x20','1191064jVQoNl','buyerFxRateTag','data-en','sellTola','var(--accent-red)','cny','btnDeductDesi','جواب','block','Counter\x20(Buy)','btnModeGold','classList','GBP','length','lblSellTotalLabor','add','INR','retWeightType','buyerCurrency','effectiveRateText','پرانا\x20سونا\x20واپسی','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>','✏️\x20دستی\x20ریٹ','#screen-rates\x20.section-title[data-en=\x22Gold\x20Purity\x20Live\x20Market\x20Chart\x22]','lblSellGoldPrice','Total\x20Ratti:\x20','\x20Per\x20Tola','واپسی\x20سونے\x20کی\x20پیورٹی','\x20Ratti','btnModeSell','Desired\x20Silver\x20Karat','28yFVdHM','exSourceFxRateTag','querySelectorAll','Fawaz\x20Ahmed\x20Sarafah\x20Live\x20API\x20Connected\x20Successfully:','langEnBtn','PKR','insertAdjacentHTML','صرافہ\x20پرو\x20انٹرپرائز\x20کیلکولیٹر','log','inr','پرانی\x20چاندی\x20واپسی','buyerCashBudget','lblSellBreakdown','chart22','disabled','\x20=\x20Rs.\x20','12IFzqnr','lblRetDeductionWeight','opacity','pkr','/Tola','346266FImfPV','\x22\x20style=\x22font-weight:bold;\x20color:var(--accent-green);\x20background:rgba(0,0,0,0.02);\x22\x20readonly>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','Silver','btnModeReturn','Enter\x20Silver\x20Rate','none','retDeductMasha','app-splash-screen','body','vip-history-cards-area','lblRetBreakdown','silver','buyerFxRateOverride','مطلوبہ\x20چاندی\x20کا\x20کیرٹ','1662831nunEuE','Rs.\x20','sellWeightType','toFixed','Old\x20Gold\x20Return','active','panel-return','Sarafah\x20Pro\x20Enterprise\x20Calculator','en-IN','Input','toLocaleTimeString','\x20رتی','Desired\x20Gold\x20Karat','panel-selling','retGramsBox','floor','#panel-return\x20span[data-en=\x22Gold\x20Impurity:\x22]','sellGramsBox','retTola','perTola','themeDarkBtn','function','sellGramsInput','innerHTML','unshift','lblFinalSummaryTitle','\x20Rati','2-digit','toLocaleString','sellTolaGroup','lblSellNetWeight','returnKaratDropdown','0.00','lblRetGrossWeight','[data-en]','pop','retTolaGroup','INPUT','important','module','<div\x20style=\x22text-align:center;\x20padding:40px\x2010px;\x20color:var(--text-muted);\x20font-size:12px;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20','parse','summary-amount\x20amount-take','Gold\x20Purity\x20Live\x20Market\x20Chart','کل\x20ماشہ:\x20','querySelector','Return\x20Gold\x20Purity','lblExResult','value','topAppSubtitle','aud','buyerBaseRate24K','خریداری\x20کاؤنٹر','output','SAR','Silver\x20Price:','retMasha','\x20Masha','FX\x20EXCHANGE','lblRetPureWeight','Enter\x20Gold\x20Rate','remove','</b></span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20style=\x22font-weight:500;\x22>','className','کل\x20رقم','setProperty','ان\x20پٹ','</b></span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20class=\x22history-delete-btn\x22\x20onclick=\x22eraseSingleLogRecord(','firstElementChild','usd','dark-theme','</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20','چاندی\x20ملاوٹ\x20/\x20کاٹ:','forEach','492790QpDqao','exTargetFxRateOverride','Silver\x20Impurity:','Rs.','GitHub\x20Node\x20Fetch\x20Exception','boxDeductDesi','urdu-mode','exSourceCurrency','بجٹ\x20پر\x20سونا','مطلوبہ\x20سونے\x20کا\x20کیرٹ','چاندی\x20کی\x20قیمت:','\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22form-group\x22\x20style=\x22grid-column:\x20span\x202;\x20margin-top:\x205px;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<label\x20data-en=\x22Live\x20Currency\x20Rate\x20&\x20Affordable\x20Karat\x20Cost\x22\x20data-ur=\x22کرنسی\x20لائیو\x20ایکسچینج\x20ریٹ\x20اور\x20لاگو\x20کیرٹ\x20قیمت\x22>Live\x20Currency\x20Rate\x20&\x20Affordable\x20Karat\x20Cost</label>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<input\x20type=\x22text\x22\x20id=\x22','🔄\x20لائیو\x20API\x20ریٹ','input','واپسی\x20چاندی\x20کی\x20پیورٹی','exTargetCurrency','لائیو\x20مارکیٹ\x20کیرٹ\x20ریٹ\x20چارٹ','btnDeductKarat'];_0xe4ba=function(){return _0xf20263;};return _0xe4ba();}function handleExSourceCurrencyChange(){const _0x511716=_0x1aea92;syncFxOverrideField(_0x511716(0xe8),_0x511716(0x104),_0x511716(0x168)),runSarafahExchangeMatrix();}function handleExTargetCurrencyChange(){const _0x507d8f=_0x1aea92;syncFxOverrideField(_0x507d8f(0xf0),_0x507d8f(0xe2),_0x507d8f(0xf3)),runSarafahExchangeMatrix();}async function fetchLiveSarafahRates(){const _0x416280=_0x1aea92;try{const _0x407b11=await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/pkr.json');if(!_0x407b11['ok'])throw new Error(_0x416280(0xe5));const _0x2c09f7=await _0x407b11[_0x416280(0x12a)]();if(_0x2c09f7&&_0x2c09f7[_0x416280(0x17a)]){SARAFAH_FX_LIVE_CACHE[_0x416280(0x16c)]=0x1;if(_0x2c09f7[_0x416280(0x17a)][_0x416280(0xdc)])SARAFAH_FX_LIVE_CACHE[_0x416280(0x127)]=parseFloat((0x1/_0x2c09f7[_0x416280(0x17a)]['usd'])[_0x416280(0x18d)](0x4));if(_0x2c09f7[_0x416280(0x17a)]['aed'])SARAFAH_FX_LIVE_CACHE['AED']=parseFloat((0x1/_0x2c09f7['pkr']['aed'])[_0x416280(0x18d)](0x4));if(_0x2c09f7[_0x416280(0x17a)]['sar'])SARAFAH_FX_LIVE_CACHE[_0x416280(0xcd)]=parseFloat((0x1/_0x2c09f7[_0x416280(0x17a)][_0x416280(0x11d)])[_0x416280(0x18d)](0x4));if(_0x2c09f7['pkr']['gbp'])SARAFAH_FX_LIVE_CACHE[_0x416280(0x154)]=parseFloat((0x1/_0x2c09f7[_0x416280(0x17a)][_0x416280(0x12c)])[_0x416280(0x18d)](0x4));if(_0x2c09f7[_0x416280(0x17a)][_0x416280(0x14d)])SARAFAH_FX_LIVE_CACHE[_0x416280(0xfd)]=parseFloat((0x1/_0x2c09f7[_0x416280(0x17a)][_0x416280(0x14d)])[_0x416280(0x18d)](0x4));if(_0x2c09f7[_0x416280(0x17a)][_0x416280(0xc9)])SARAFAH_FX_LIVE_CACHE['AUD']=parseFloat((0x1/_0x2c09f7[_0x416280(0x17a)][_0x416280(0xc9)])['toFixed'](0x4));if(_0x2c09f7[_0x416280(0x17a)][_0x416280(0x170)])SARAFAH_FX_LIVE_CACHE[_0x416280(0x158)]=parseFloat((0x1/_0x2c09f7[_0x416280(0x17a)][_0x416280(0x170)])[_0x416280(0x18d)](0x4));Object[_0x416280(0x11a)](SARAFAH_FX_LIVE_CACHE)[_0x416280(0xe0)](function(_0x2ce3e8){!SARAFAH_FX_OVERRIDES[_0x2ce3e8]&&(SARAFAH_FX_RATES[_0x2ce3e8]=SARAFAH_FX_LIVE_CACHE[_0x2ce3e8]);}),console[_0x416280(0x16f)](_0x416280(0x16a),SARAFAH_FX_RATES),syncFxOverrideField(_0x416280(0x15a),'buyerFxRateOverride',_0x416280(0x149)),syncFxOverrideField(_0x416280(0xe8),'exSourceFxRateOverride',_0x416280(0x168)),syncFxOverrideField(_0x416280(0xf0),_0x416280(0xe2),'exTargetFxRateTag'),runMasterLogic(),runBuyerReverseMatrix(),runSarafahExchangeMatrix();}}catch(_0x3695d1){console[_0x416280(0x16f)](_0x416280(0x115));}}window['onload']=function(){const _0x3a6391=_0x1aea92;fetchLiveSarafahRates(),setTimeout(function(){const _0xa822c=_0x1a31,_0x4f6259=document[_0xa822c(0x13d)](_0xa822c(0x183));_0x4f6259&&(_0x4f6259[_0xa822c(0x128)][_0xa822c(0x13b)]=_0xa822c(0x13e),_0x4f6259[_0xa822c(0x128)][_0xa822c(0x179)]='0',setTimeout(()=>_0x4f6259[_0xa822c(0xd4)](),0x1f4));},0x9c4),syncFxOverrideField(_0x3a6391(0x15a),_0x3a6391(0x188),_0x3a6391(0x149)),syncFxOverrideField(_0x3a6391(0xe8),_0x3a6391(0x104),'exSourceFxRateTag'),syncFxOverrideField(_0x3a6391(0xf0),_0x3a6391(0xe2),_0x3a6391(0xf3)),runMasterLogic(),runBuyerReverseMatrix(),runSarafahExchangeMatrix(),renderDatabaseLogToUI();};function executeAutomatedHistoryTraceSync(_0xee72a3,_0x279b1f,_0x550619){automatedHistorySaveDebounceTimer&&clearTimeout(automatedHistorySaveDebounceTimer),automatedHistorySaveDebounceTimer=setTimeout(function(){const _0x150954=_0x1a31;try{let _0x19413c=JSON[_0x150954(0xc0)](localStorage['getItem'](_0x150954(0x12e)))||[];if(!_0x279b1f||_0x279b1f['includes']('\x200')||_0x279b1f['startsWith']('0')||_0x550619['startsWith'](_0x150954(0x121))||_0x550619==='-')return;if(_0x19413c[_0x150954(0x155)]>0x0&&_0x19413c[_0x150954(0xbe)]===_0xee72a3&&_0x19413c[_0x150954(0xee)]===_0x279b1f&&_0x19413c['output']===_0x550619)return;let _0x3e7289={'id':Date[_0x150954(0x10b)](),'time':new Date()[_0x150954(0x194)]([],{'hour':'2-digit','minute':_0x150954(0xb2)}),'module':_0xee72a3,'input':_0x279b1f,'output':_0x550619};_0x19413c[_0x150954(0x1a2)](_0x3e7289);if(_0x19413c[_0x150954(0x155)]>0x19)_0x19413c[_0x150954(0xba)]();localStorage[_0x150954(0x137)](_0x150954(0x12e),JSON[_0x150954(0x130)](_0x19413c)),renderDatabaseLogToUI();}catch(_0xb52454){console[_0x150954(0x16f)](_0x150954(0x116));}},0x7d0);}function clearZeroOnFocus(_0x10f0fa){const _0x3a4376=_0x1aea92;(_0x10f0fa[_0x3a4376(0xc7)]==='0'||_0x10f0fa[_0x3a4376(0xc7)]==='')&&(_0x10f0fa[_0x3a4376(0xc7)]='');}function restoreZeroOnBlur(_0x5c44d7){const _0x1f4284=_0x1aea92;_0x5c44d7['value']['trim']()===''&&(_0x5c44d7[_0x1f4284(0xc7)]='0',runMasterLogic(),runBuyerReverseMatrix(),runSarafahExchangeMatrix());}function switchActiveTab(_0x3423a2,_0x360820){const _0x3b2569=_0x1aea92;document['querySelectorAll'](_0x3b2569(0x129))['forEach'](_0x52a90b=>{const _0x468e2b=_0x3b2569;_0x52a90b[_0x468e2b(0x153)][_0x468e2b(0xd4)](_0x468e2b(0x18f)),_0x52a90b[_0x468e2b(0x128)][_0x468e2b(0xd8)](_0x468e2b(0x102),_0x468e2b(0x181),_0x468e2b(0xbd));}),document[_0x3b2569(0x169)](_0x3b2569(0x140))[_0x3b2569(0xe0)](_0x81f01d=>{const _0x55ddab=_0x3b2569;_0x81f01d[_0x55ddab(0x153)][_0x55ddab(0xd4)](_0x55ddab(0x18f));});const _0x6fea50=document[_0x3b2569(0x13d)](_0x3423a2);_0x6fea50&&(_0x6fea50[_0x3b2569(0x153)][_0x3b2569(0x157)](_0x3b2569(0x18f)),_0x6fea50[_0x3b2569(0x128)][_0x3b2569(0xd8)]('display','block','important')),_0x360820&&_0x360820['classList']['add']('active'),runMasterLogic(),runBuyerReverseMatrix(),runSarafahExchangeMatrix(),renderDatabaseLogToUI();}function setModeState(_0x413779){const _0x248dea=_0x1aea92;activeCounterMode=_0x413779,document[_0x248dea(0x13d)]('btnModeSell')['classList'][_0x248dea(0xd4)](_0x248dea(0x18f)),document[_0x248dea(0x13d)]('btnModeReturn')[_0x248dea(0x153)]['remove']('active'),document[_0x248dea(0x13d)](_0x248dea(0x197))[_0x248dea(0x128)][_0x248dea(0x102)]=_0x248dea(0x181),document['getElementById'](_0x248dea(0x190))[_0x248dea(0x128)]['display']=_0x248dea(0x181),_0x413779===_0x248dea(0x143)?(document['getElementById'](_0x248dea(0x165))[_0x248dea(0x153)]['add'](_0x248dea(0x18f)),document[_0x248dea(0x13d)](_0x248dea(0x197))[_0x248dea(0x128)][_0x248dea(0x102)]=_0x248dea(0x150)):(document[_0x248dea(0x13d)](_0x248dea(0x17f))[_0x248dea(0x153)][_0x248dea(0x157)](_0x248dea(0x18f)),document['getElementById'](_0x248dea(0x190))[_0x248dea(0x128)]['display']='block'),runMasterLogic();}function setDeductionMethod(_0xea044){const _0x1a6994=_0x1aea92;activeDeductionMethod=_0xea044,document['getElementById'](_0x1a6994(0x14e))['classList'][_0x1a6994(0xd4)](_0x1a6994(0x18f)),document[_0x1a6994(0x13d)](_0x1a6994(0xf2))[_0x1a6994(0x153)][_0x1a6994(0xd4)](_0x1a6994(0x18f)),document[_0x1a6994(0x13d)](_0x1a6994(0xe6))[_0x1a6994(0x128)][_0x1a6994(0x102)]=_0x1a6994(0x181),document[_0x1a6994(0x13d)](_0x1a6994(0x10a))[_0x1a6994(0x128)][_0x1a6994(0x102)]=_0x1a6994(0x181),_0xea044===_0x1a6994(0x135)?(document['getElementById']('btnDeductDesi')['classList']['add'](_0x1a6994(0x18f)),document[_0x1a6994(0x13d)](_0x1a6994(0xe6))[_0x1a6994(0x128)][_0x1a6994(0x102)]='grid'):(document[_0x1a6994(0x13d)]('btnDeductKarat')['classList'][_0x1a6994(0x157)](_0x1a6994(0x18f)),document[_0x1a6994(0x13d)](_0x1a6994(0x10a))[_0x1a6994(0x128)][_0x1a6994(0x102)]=_0x1a6994(0x150)),runMasterLogic();}function toggleWeightInputs(_0x56fdad){const _0x3ba42a=_0x1aea92;if(_0x56fdad===_0x3ba42a(0x143)){const _0x34e8f1=document['getElementById'](_0x3ba42a(0x18c))[_0x3ba42a(0xc7)];_0x34e8f1===_0x3ba42a(0x105)?(document[_0x3ba42a(0x13d)](_0x3ba42a(0x19b))[_0x3ba42a(0x128)]['display']=_0x3ba42a(0x150),document[_0x3ba42a(0x13d)](_0x3ba42a(0xb4))['style'][_0x3ba42a(0x102)]=_0x3ba42a(0x181)):(document[_0x3ba42a(0x13d)](_0x3ba42a(0x19b))['style'][_0x3ba42a(0x102)]=_0x3ba42a(0x181),document[_0x3ba42a(0x13d)](_0x3ba42a(0xb4))[_0x3ba42a(0x128)][_0x3ba42a(0x102)]='grid');}else{const _0x28812d=document[_0x3ba42a(0x13d)]('retWeightType')[_0x3ba42a(0xc7)];_0x28812d===_0x3ba42a(0x105)?(document['getElementById'](_0x3ba42a(0x198))[_0x3ba42a(0x128)][_0x3ba42a(0x102)]='block',document['getElementById'](_0x3ba42a(0xbb))['style'][_0x3ba42a(0x102)]='none'):(document[_0x3ba42a(0x13d)](_0x3ba42a(0x198))['style'][_0x3ba42a(0x102)]=_0x3ba42a(0x181),document['getElementById'](_0x3ba42a(0xbb))[_0x3ba42a(0x128)]['display']='grid');}runMasterLogic();}function switchSystemTheme(_0x22d8ec){const _0x4c9129=_0x1aea92;currentThemeMode=_0x22d8ec,document[_0x4c9129(0x13d)](_0x4c9129(0x19e))[_0x4c9129(0x153)]['remove']('active'),document[_0x4c9129(0x13d)]('themeLightBtn')[_0x4c9129(0x153)][_0x4c9129(0xd4)]('active'),_0x22d8ec===_0x4c9129(0xf6)?(document[_0x4c9129(0x184)][_0x4c9129(0x153)][_0x4c9129(0x157)](_0x4c9129(0xdd)),document['getElementById'](_0x4c9129(0x19e))['classList']['add'](_0x4c9129(0x18f))):(document[_0x4c9129(0x184)][_0x4c9129(0x153)][_0x4c9129(0xd4)](_0x4c9129(0xdd)),document[_0x4c9129(0x13d)](_0x4c9129(0x126))[_0x4c9129(0x153)][_0x4c9129(0x157)](_0x4c9129(0x18f)));}function switchSystemLanguage(_0x2c85dc){const _0x3f5b39=_0x1aea92;currentLanguageLayout=_0x2c85dc,document[_0x3f5b39(0x13d)](_0x3f5b39(0x16b))[_0x3f5b39(0x153)][_0x3f5b39(0xd4)](_0x3f5b39(0x18f)),document[_0x3f5b39(0x13d)](_0x3f5b39(0x120))[_0x3f5b39(0x153)][_0x3f5b39(0xd4)]('active'),_0x2c85dc==='ur'?(document[_0x3f5b39(0x184)][_0x3f5b39(0x153)][_0x3f5b39(0x157)](_0x3f5b39(0xe7)),document[_0x3f5b39(0x13d)](_0x3f5b39(0x120))['classList']['add'](_0x3f5b39(0x18f)),document[_0x3f5b39(0x13d)](_0x3f5b39(0xc8))[_0x3f5b39(0x103)]=_0x3f5b39(0x16e)):(document[_0x3f5b39(0x184)][_0x3f5b39(0x153)]['remove']('urdu-mode'),document[_0x3f5b39(0x13d)](_0x3f5b39(0x16b))[_0x3f5b39(0x153)][_0x3f5b39(0x157)]('active'),document[_0x3f5b39(0x13d)]('topAppSubtitle')[_0x3f5b39(0x103)]=_0x3f5b39(0x191)),document[_0x3f5b39(0x169)](_0x3f5b39(0xb9))[_0x3f5b39(0xe0)](_0x378f3a=>{const _0x245362=_0x3f5b39;let _0x1dede7=_0x2c85dc==='ur'?_0x378f3a['getAttribute']('data-ur'):_0x378f3a['getAttribute'](_0x245362(0x14a));_0x378f3a[_0x245362(0x142)]===_0x245362(0xbc)&&_0x378f3a['hasAttribute'](_0x245362(0xf8))?_0x378f3a['setAttribute'](_0x245362(0xf8),_0x1dede7):_0x378f3a[_0x245362(0xdb)]?_0x378f3a[_0x245362(0xdb)]['innerText']=_0x1dede7:_0x378f3a[_0x245362(0x103)]=_0x1dede7;}),applyMetalModeLabels(),updateFxOverrideTag(document[_0x3f5b39(0x13d)](_0x3f5b39(0x15a))[_0x3f5b39(0xc7)],'buyerFxRateTag'),updateFxOverrideTag(document[_0x3f5b39(0x13d)](_0x3f5b39(0xe8))['value'],_0x3f5b39(0x168)),updateFxOverrideTag(document[_0x3f5b39(0x13d)](_0x3f5b39(0xf0))[_0x3f5b39(0xc7)],_0x3f5b39(0xf3)),runMasterLogic(),runBuyerReverseMatrix(),runSarafahExchangeMatrix(),renderDatabaseLogToUI();}function setMetalMode(_0x163054){const _0x22ed19=_0x1aea92;activeMetalMode=_0x163054,document[_0x22ed19(0x13d)](_0x22ed19(0x152))[_0x22ed19(0x153)][_0x22ed19(0xd4)]('active'),document[_0x22ed19(0x13d)](_0x22ed19(0xfb))['classList'][_0x22ed19(0xd4)](_0x22ed19(0x18f)),_0x163054===_0x22ed19(0x187)?document['getElementById'](_0x22ed19(0xfb))[_0x22ed19(0x153)][_0x22ed19(0x157)](_0x22ed19(0x18f)):document[_0x22ed19(0x13d)]('btnModeGold')[_0x22ed19(0x153)][_0x22ed19(0x157)](_0x22ed19(0x18f)),applyMetalModeLabels(),runBuyerReverseMatrix();}function applyMetalModeLabels(){const _0x181b38=_0x1aea92;let _0x179326=currentLanguageLayout==='ur';const _0x3b35fd=[{'selector':'#btnModeReturn','goldEn':_0x181b38(0x18e),'goldUr':_0x181b38(0x15c),'silverEn':_0x181b38(0x133),'silverUr':_0x181b38(0x171)},{'selector':'#panel-selling\x20span[data-en=\x22Gold\x20Price:\x22]','goldEn':_0x181b38(0x125),'goldUr':_0x181b38(0x12b),'silverEn':_0x181b38(0xce),'silverUr':_0x181b38(0xeb)},{'selector':_0x181b38(0x124),'goldEn':_0x181b38(0xc5),'goldUr':_0x181b38(0x163),'silverEn':_0x181b38(0x146),'silverUr':_0x181b38(0xef)},{'selector':_0x181b38(0x19a),'goldEn':_0x181b38(0x10e),'goldUr':_0x181b38(0x131),'silverEn':_0x181b38(0xe3),'silverUr':_0x181b38(0xdf)},{'selector':_0x181b38(0x11f),'goldEn':_0x181b38(0x196),'goldUr':_0x181b38(0xea),'silverEn':_0x181b38(0x166),'silverUr':_0x181b38(0x189)},{'selector':_0x181b38(0x15f),'goldEn':_0x181b38(0xc2),'goldUr':_0x181b38(0xf1),'silverEn':_0x181b38(0x109),'silverUr':_0x181b38(0xf1)}];_0x3b35fd[_0x181b38(0xe0)](_0x565565=>{const _0x5108e0=_0x181b38;let _0x31cb18=document['querySelector'](_0x565565['selector']);if(!_0x31cb18)return;let _0x1fbe75=_0x179326?_0x565565[_0x5108e0(0x114)]:_0x565565[_0x5108e0(0x139)],_0x2f2ce6=_0x179326?_0x565565[_0x5108e0(0x10c)]:_0x565565[_0x5108e0(0x123)];_0x31cb18[_0x5108e0(0x103)]=activeMetalMode===_0x5108e0(0x187)?_0x2f2ce6:_0x1fbe75;});const _0x301816=[{'id':_0x181b38(0x111),'goldEn':_0x181b38(0xd3),'silverEn':'Enter\x20Silver\x20Rate'},{'id':_0x181b38(0xca),'goldEn':_0x181b38(0xd3),'silverEn':_0x181b38(0x180)}];_0x301816[_0x181b38(0xe0)](_0x5eb11a=>{const _0x38f529=_0x181b38;let _0xabb454=document[_0x38f529(0x13d)](_0x5eb11a['id']);if(!_0xabb454)return;_0xabb454[_0x38f529(0x11c)](_0x38f529(0xf8),activeMetalMode==='silver'?_0x5eb11a[_0x38f529(0x123)]:_0x5eb11a['goldEn']);});}function generateDesiImpurityText(_0xc44736){const _0x195fa6=_0x1aea92;let _0x5ad265=currentLanguageLayout==='ur';if(_0xc44736<=0x0)return _0x5ad265?'0\x20رتی':_0x195fa6(0xfa);let _0x2d320b=Math[_0x195fa6(0x199)](_0xc44736/0x8),_0x100c50=(_0xc44736%0x8)[_0x195fa6(0x18d)](0x2),_0x3562cb='';if(_0x2d320b>0x0){_0x3562cb+=_0x2d320b+(_0x5ad265?_0x195fa6(0x122):_0x195fa6(0xd0));if(parseFloat(_0x100c50)>0x0)_0x3562cb+='\x20'+_0x100c50+(_0x5ad265?_0x195fa6(0x195):_0x195fa6(0x164));}else _0x3562cb+=_0xc44736['toFixed'](0x2)+(_0x5ad265?_0x195fa6(0x195):_0x195fa6(0x164));return _0x3562cb;}function parseInputsToTola(_0x5cea34,_0x1644f5,_0x49c4ea,_0x30429a,_0x1b4c46){const _0x375a3a=_0x1aea92;let _0x3cc258=0x0;const _0x10c2da=document[_0x375a3a(0x13d)](_0x5cea34)['value'];if(_0x10c2da==='grams'){let _0x79f0b0=parseFloat(document[_0x375a3a(0x13d)](_0x1644f5)[_0x375a3a(0xc7)])||0x0;_0x3cc258=_0x79f0b0/G_CONV;}else{let _0x2b2c85=parseFloat(document[_0x375a3a(0x13d)](_0x49c4ea)[_0x375a3a(0xc7)])||0x0,_0x587c2e=parseFloat(document[_0x375a3a(0x13d)](_0x30429a)[_0x375a3a(0xc7)])||0x0,_0x27dd01=parseFloat(document[_0x375a3a(0x13d)](_0x1b4c46)['value'])||0x0;_0x3cc258=_0x2b2c85+_0x587c2e/0xc+_0x27dd01/0x60;}return _0x3cc258;}function generateDesiBreakdownText(_0x3052dd){const _0x34beb2=_0x1aea92;let _0x1703f6=currentLanguageLayout==='ur';if(_0x3052dd<=0x0)return'-';let _0x42efcf=0x0;_0x3052dd>=0.99999&&(_0x42efcf=Math[_0x34beb2(0x199)](_0x3052dd));let _0x25bdb1=_0x3052dd-_0x42efcf,_0xcdd022=_0x25bdb1*0x60,_0x57c389=Math[_0x34beb2(0x199)](_0xcdd022/0x8),_0x3c9086=(_0xcdd022%0x8)['toFixed'](0x2);if(parseFloat(_0x3c9086)>=7.9&&_0x42efcf===0x0&&_0x57c389===0xb)_0x3c9086=_0x34beb2(0x106);else parseFloat(_0x3c9086)>=0x8&&(_0x57c389+=0x1,_0x3c9086=_0x34beb2(0xb7));_0x57c389===0xc&&(_0x42efcf+=0x1,_0x57c389=0x0);let _0x34f57c='';if(_0x42efcf>0x0){_0x34f57c+=_0x42efcf+(_0x1703f6?'\x20تولہ':_0x34beb2(0x12d));if(_0x57c389>0x0)_0x34f57c+=(_0x1703f6?'،\x20':',\x20')+_0x57c389+(_0x1703f6?_0x34beb2(0x122):_0x34beb2(0xd0));if(parseFloat(_0x3c9086)>0x0)_0x34f57c+=(_0x1703f6?'،\x20':',\x20')+_0x3c9086+(_0x1703f6?_0x34beb2(0x195):_0x34beb2(0xb1));}else{if(_0x57c389>0x0)_0x34f57c+=_0x57c389+(_0x1703f6?_0x34beb2(0x122):_0x34beb2(0xd0));if(parseFloat(_0x3c9086)>0x0){if(_0x57c389>0x0)_0x34f57c+=_0x1703f6?'،\x20':',\x20';_0x34f57c+=_0x3c9086+(_0x1703f6?_0x34beb2(0x195):_0x34beb2(0xb1));}}let _0x7367ce=(_0x3052dd*0xc)[_0x34beb2(0x18d)](0x2),_0x2c72fd=(_0x3052dd*0x10)['toFixed'](0x1),_0x47a288=(_0x3052dd*0x60)[_0x34beb2(0x18d)](0x2),_0x41214c=_0x1703f6?_0x34beb2(0xc3):'Total\x20Masha:\x20',_0x2c5e85=_0x1703f6?_0x34beb2(0x117):'Total\x20Anna:\x20',_0x5b88a8=_0x1703f6?_0x34beb2(0x147):_0x34beb2(0x161),_0x12f9ba='\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22font-weight:\x20bold;\x20margin-bottom:\x202px;\x22>'+_0x34f57c+'</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22font-size:\x2011px;\x20font-weight:\x20normal;\x20opacity:\x200.85;\x22>'+_0x41214c+_0x7367ce+'</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22font-size:\x2011px;\x20font-weight:\x20normal;\x20opacity:\x200.85;\x22>'+_0x2c5e85+_0x2c72fd+'</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22font-size:\x2011px;\x20font-weight:\x20normal;\x20opacity:\x200.85;\x22>'+_0x5b88a8+_0x47a288+_0x34beb2(0xde);return _0x12f9ba;}function runMasterLogic(){const _0x1e61d4=_0x1aea92;let _0x30a1f1=currentLanguageLayout==='ur';const _0x9fcb52=parseFloat(document[_0x1e61d4(0x13d)](_0x1e61d4(0x111))[_0x1e61d4(0xc7)])||0x0,_0x390b57=parseInt(document['getElementById'](_0x1e61d4(0x119))[_0x1e61d4(0xc7)])||0x18;let _0x4ff836=_0x9fcb52/0x18*_0x390b57;_0x9fcb52<=0x0?document['getElementById']('effectiveRateText')[_0x1e61d4(0xc7)]='':document[_0x1e61d4(0x13d)](_0x1e61d4(0x15b))[_0x1e61d4(0xc7)]='Rs.\x20'+Math[_0x1e61d4(0x11e)](_0x4ff836)[_0x1e61d4(0xb3)](_0x1e61d4(0x192));document[_0x1e61d4(0x13d)]('chart24')[_0x1e61d4(0x103)]=_0x1e61d4(0x18b)+Math['round'](_0x9fcb52)['toLocaleString']('en-IN'),document[_0x1e61d4(0x13d)](_0x1e61d4(0x174))[_0x1e61d4(0x103)]=_0x1e61d4(0x18b)+Math['round'](_0x9fcb52/0x18*0x16)[_0x1e61d4(0xb3)](_0x1e61d4(0x192)),document[_0x1e61d4(0x13d)](_0x1e61d4(0xff))[_0x1e61d4(0x103)]='Rs.\x20'+Math[_0x1e61d4(0x11e)](_0x9fcb52/0x18*0x15)[_0x1e61d4(0xb3)](_0x1e61d4(0x192)),document[_0x1e61d4(0x13d)]('chart18')[_0x1e61d4(0x103)]=_0x1e61d4(0x18b)+Math[_0x1e61d4(0x11e)](_0x9fcb52/0x18*0x12)[_0x1e61d4(0xb3)](_0x1e61d4(0x192));let _0x151161=parseInputsToTola(_0x1e61d4(0x18c),_0x1e61d4(0x1a0),_0x1e61d4(0x14b),'sellMasha','sellRatti'),_0x230df0=_0x151161*G_CONV,_0x50e636=_0x151161[_0x1e61d4(0x18d)](0x3);_0x230df0>=11.655&&_0x230df0<11.664&&(_0x50e636=(Math[_0x1e61d4(0x199)](_0x151161*0x3e8)/0x3e8)[_0x1e61d4(0x18d)](0x3));let _0x4f3902=_0x30a1f1?'\x20تولہ':_0x1e61d4(0x12d);document[_0x1e61d4(0x13d)](_0x1e61d4(0xb5))[_0x1e61d4(0x103)]=_0x230df0[_0x1e61d4(0x18d)](0x3)+_0x1e61d4(0x13c)+_0x50e636+_0x4f3902+')',document['getElementById'](_0x1e61d4(0x173))['innerHTML']=generateDesiBreakdownText(_0x151161);let _0x13c57e=_0x151161*_0x4ff836;document[_0x1e61d4(0x13d)](_0x1e61d4(0x160))[_0x1e61d4(0x103)]=_0x1e61d4(0x18b)+Math[_0x1e61d4(0x11e)](_0x13c57e)['toLocaleString'](_0x1e61d4(0x192));let _0x5c8650=parseFloat(document[_0x1e61d4(0x13d)]('laborInput')['value'])||0x0,_0x557f00=0x0;const _0x222b1d=document[_0x1e61d4(0x13d)](_0x1e61d4(0x107))[_0x1e61d4(0xc7)];if(_0x222b1d===_0x1e61d4(0x145))_0x557f00=_0x5c8650;else{if(_0x222b1d===_0x1e61d4(0x19d))_0x557f00=_0x5c8650*_0x151161;else{if(_0x222b1d===_0x1e61d4(0x13f))_0x557f00=_0x5c8650*_0x230df0;}}document['getElementById'](_0x1e61d4(0x156))[_0x1e61d4(0x103)]=_0x1e61d4(0x18b)+Math['round'](_0x557f00)['toLocaleString'](_0x1e61d4(0x192));let _0x30fc76=_0x13c57e+_0x557f00,_0x189205=parseInputsToTola(_0x1e61d4(0x159),'retGramsInput',_0x1e61d4(0x19c),_0x1e61d4(0xcf),'retRatti'),_0x4ff72e=_0x189205*G_CONV,_0x4a2e01=0x0;if(activeDeductionMethod==='desi'){let _0xae4d24=parseFloat(document[_0x1e61d4(0x13d)](_0x1e61d4(0x182))['value'])||0x0,_0x122748=parseFloat(document[_0x1e61d4(0x13d)](_0x1e61d4(0x100))['value'])||0x0;_0x4a2e01=_0xae4d24*0x8+_0x122748;}else{const _0x10a596=parseInt(document[_0x1e61d4(0x13d)](_0x1e61d4(0xb6))[_0x1e61d4(0xc7)])||0x18;_0x4a2e01=(0x18-_0x10a596)*0x4;}let _0x4ff948=_0x189205*(_0x4a2e01/0x60),_0x86c5de=_0x4ff948*G_CONV,_0x3c2967=_0x189205-_0x4ff948,_0x5a1ae5=_0x3c2967*G_CONV,_0x39754e=_0x3c2967['toFixed'](0x3);_0x5a1ae5>=11.655&&_0x5a1ae5<11.664&&(_0x39754e=(Math[_0x1e61d4(0x199)](_0x3c2967*0x3e8)/0x3e8)[_0x1e61d4(0x18d)](0x3));document[_0x1e61d4(0x13d)](_0x1e61d4(0xb8))[_0x1e61d4(0x103)]=_0x4ff72e[_0x1e61d4(0x18d)](0x3)+'\x20g';let _0x4b0739=generateDesiImpurityText(_0x4a2e01),_0x419eb7=_0x30a1f1?_0x1e61d4(0x118):_0x1e61d4(0x162),_0x1e23ef=_0x86c5de[_0x1e61d4(0x18d)](0x3)+_0x1e61d4(0x13c)+_0x4b0739+_0x419eb7+')';document[_0x1e61d4(0x13d)](_0x1e61d4(0x178))['innerText']=_0x1e23ef;let _0x2c8360=_0x30a1f1?'\x20تولہ':'\x20Tola';document[_0x1e61d4(0x13d)](_0x1e61d4(0xd2))[_0x1e61d4(0x103)]=_0x5a1ae5[_0x1e61d4(0x18d)](0x3)+_0x1e61d4(0x13c)+_0x39754e+_0x2c8360+')',document['getElementById'](_0x1e61d4(0x186))[_0x1e61d4(0x1a1)]=generateDesiBreakdownText(_0x3c2967);let _0x705a46=_0x3c2967*_0x4ff836,_0x22c0e8=document['getElementById']('lblFinalSummaryAmount'),_0x56c3a3=document[_0x1e61d4(0x13d)](_0x1e61d4(0x1a3));_0x56c3a3[_0x1e61d4(0x103)]=_0x30a1f1?_0x1e61d4(0xd7):'TOTAL\x20BALANCE',activeCounterMode===_0x1e61d4(0x143)?(_0x22c0e8[_0x1e61d4(0xd6)]=_0x1e61d4(0xc1),_0x22c0e8[_0x1e61d4(0x103)]=_0x1e61d4(0x18b)+Math[_0x1e61d4(0x11e)](_0x30fc76)['toLocaleString']('en-IN'),_0x151161>0x0&&_0x9fcb52>0x0&&executeAutomatedHistoryTraceSync(_0x1e61d4(0x151),_0x230df0[_0x1e61d4(0x18d)](0x2)+'\x20g',_0x1e61d4(0x18b)+Math[_0x1e61d4(0x11e)](_0x30fc76)[_0x1e61d4(0xb3)]())):(_0x22c0e8[_0x1e61d4(0xd6)]=_0x1e61d4(0x108),_0x22c0e8['innerText']=_0x1e61d4(0x18b)+Math[_0x1e61d4(0x11e)](_0x705a46)[_0x1e61d4(0xb3)](_0x1e61d4(0x192)),_0x189205>0x0&&_0x9fcb52>0x0&&executeAutomatedHistoryTraceSync('Counter\x20(Return)',_0x4ff72e['toFixed'](0x2)+'\x20g',_0x1e61d4(0x18b)+Math['round'](_0x705a46)[_0x1e61d4(0xb3)]()));}function runBuyerReverseMatrix(){const _0xa2ef=_0x1aea92;let _0x47309d=currentLanguageLayout==='ur';const _0x3b7700=parseFloat(document[_0xa2ef(0x13d)](_0xa2ef(0xca))[_0xa2ef(0xc7)])||0x0,_0x2224cb=parseInt(document[_0xa2ef(0x13d)]('buyerSelectedKarat')[_0xa2ef(0xc7)])||0x18,_0x1b6c2a=document[_0xa2ef(0x13d)](_0xa2ef(0x15a))['value'],_0x21892e=parseFloat(document['getElementById'](_0xa2ef(0x172))[_0xa2ef(0xc7)])||0x0;let _0x233266=document[_0xa2ef(0x13d)]('lblBuyerGrams'),_0x14f96e=document[_0xa2ef(0x13d)](_0xa2ef(0x136)),_0x33b4d2='buyerLiveRateDisplayBox',_0x207ce6=document[_0xa2ef(0x13d)](_0x33b4d2);if(!_0x207ce6){let _0x4c6478=document[_0xa2ef(0xc4)]('#screen-buyer\x20.grid-2:nth-of-type(2)');if(_0x4c6478){let _0x5a9547=_0xa2ef(0xec)+_0x33b4d2+_0xa2ef(0x17d);_0x4c6478[_0xa2ef(0x16d)]('afterend',_0x5a9547),_0x207ce6=document['getElementById'](_0x33b4d2);}}if(_0x3b7700<=0x0||_0x21892e<=0x0){_0x233266[_0xa2ef(0x103)]='0.000\x20g',_0x14f96e[_0xa2ef(0x1a1)]='-';if(_0x207ce6)_0x207ce6[_0xa2ef(0xc7)]='';return;}let _0xe7d93f=_0x3b7700/0x18*_0x2224cb,_0x5bff33=SARAFAH_FX_RATES[_0x1b6c2a]||0x1,_0x5bfb25=_0xe7d93f/_0x5bff33;if(_0x207ce6){let _0x253614=_0x1b6c2a===_0xa2ef(0x16c)?_0xa2ef(0xe4):_0x1b6c2a;_0x207ce6[_0xa2ef(0xc7)]='1\x20'+_0x253614+_0xa2ef(0x176)+_0x5bff33[_0xa2ef(0x18d)](0x2)+'\x20|\x20'+(activeMetalMode==='silver'?_0xa2ef(0x17e):_0xa2ef(0xf5))+'\x20Cost:\x20'+_0x253614+'\x20'+_0x5bfb25[_0xa2ef(0xb3)]('en-IN',{'minimumFractionDigits':0x2,'maximumFractionDigits':0x2})+_0xa2ef(0x17b);}let _0x473a7e=_0x21892e/_0x5bfb25,_0x124d8e=_0x473a7e*G_CONV;_0x233266['innerText']=_0x124d8e['toFixed'](0x3)+'\x20g',_0x14f96e[_0xa2ef(0x1a1)]=generateDesiBreakdownText(_0x473a7e);let _0x27e619=_0x1b6c2a===_0xa2ef(0x16c)?_0xa2ef(0xe4):_0x1b6c2a;executeAutomatedHistoryTraceSync('Budget\x20Buyer',_0x27e619+'\x20'+_0x21892e[_0xa2ef(0xb3)](),_0x124d8e[_0xa2ef(0x18d)](0x3)+'\x20g');}function runSarafahExchangeMatrix(){const _0x2f9dcb=_0x1aea92,_0x2b5a21=document[_0x2f9dcb(0x13d)](_0x2f9dcb(0xe8))[_0x2f9dcb(0xc7)],_0x4455ef=document[_0x2f9dcb(0x13d)](_0x2f9dcb(0xf0))[_0x2f9dcb(0xc7)],_0x4050e5=parseFloat(document[_0x2f9dcb(0x13d)]('exAmountInput')[_0x2f9dcb(0xc7)])||0x0;let _0x1fc257=document['getElementById'](_0x2f9dcb(0xc6));if(!_0x1fc257)return;_0x1fc257[_0x2f9dcb(0x128)][_0x2f9dcb(0x11b)]=_0x2f9dcb(0xf4);if(_0x4050e5<=0x0){_0x1fc257[_0x2f9dcb(0x103)]=_0x2f9dcb(0xb7);return;}let _0x5a6764=SARAFAH_FX_RATES[_0x2b5a21]||0x1,_0xe084c2=SARAFAH_FX_RATES[_0x4455ef]||0x1,_0x35d689=_0x4050e5*_0x5a6764,_0xcf3bba=_0x35d689/_0xe084c2;_0x1fc257[_0x2f9dcb(0x103)]=_0xcf3bba['toFixed'](0x2)[_0x2f9dcb(0xb3)](_0x2f9dcb(0x192))+('\x20'+_0x4455ef),executeAutomatedHistoryTraceSync(_0x2f9dcb(0x12f),_0x4050e5+'\x20'+_0x2b5a21,_0xcf3bba[_0x2f9dcb(0x18d)](0x2)+'\x20'+_0x4455ef);}function renderDatabaseLogToUI(){const _0x30d2f0=_0x1aea92;let _0x5e38ca=currentLanguageLayout==='ur',_0x5203d8=JSON[_0x30d2f0(0xc0)](localStorage[_0x30d2f0(0x110)]('saraf_matrix_premium_db'))||[],_0x1475c1=document[_0x30d2f0(0x13d)](_0x30d2f0(0x185));if(!_0x1475c1)return;if(_0x5203d8['length']===0x0){_0x1475c1[_0x30d2f0(0x1a1)]=_0x30d2f0(0xbf)+(_0x5e38ca?'ہسٹری\x20لاگ\x20بالکل\x20خالی\x20ہے۔\x20کاؤنٹر\x20یا\x20بائر\x20کا\x20استعمال\x20شروع\x20کریں!':_0x30d2f0(0x132))+_0x30d2f0(0x15d);return;}let _0x19ce58='';_0x5203d8[_0x30d2f0(0xe0)](_0x5ebcc0=>{const _0xc53e6c=_0x30d2f0;let _0x421f9a=_0x5ebcc0['module'];if(_0x5e38ca){if(_0x5ebcc0['module']==='BUDGET\x20BUYER')_0x421f9a=_0xc53e6c(0xe9);else{if(_0x5ebcc0[_0xc53e6c(0xbe)]==='COUNTER\x20(BUY)')_0x421f9a=_0xc53e6c(0xcb);else{if(_0x5ebcc0['module']==='COUNTER\x20(RETURN)')_0x421f9a=_0xc53e6c(0xf7);else{if(_0x5ebcc0[_0xc53e6c(0xbe)]===_0xc53e6c(0xd1))_0x421f9a=_0xc53e6c(0x144);}}}}_0x19ce58+=_0xc53e6c(0xfe)+_0x5ebcc0['time']+']\x20—\x20<b>'+_0x421f9a+_0xc53e6c(0xd5)+(_0x5e38ca?_0xc53e6c(0xd9):_0xc53e6c(0x193))+':\x20'+_0x5ebcc0['input']+'\x20➔\x20<b\x20style=\x22color:var(--accent-green);\x22>'+(_0x5e38ca?_0xc53e6c(0x14f):_0xc53e6c(0x101))+':\x20'+_0x5ebcc0[_0xc53e6c(0xcc)]+_0xc53e6c(0xda)+_0x5ebcc0['id']+_0xc53e6c(0x141);}),_0x1475c1[_0x30d2f0(0x1a1)]=_0x19ce58;}function eraseSingleLogRecord(_0x138e4a){const _0x2c6118=_0x1aea92;let _0x442708=JSON[_0x2c6118(0xc0)](localStorage[_0x2c6118(0x110)](_0x2c6118(0x12e)))||[],_0x57c5f0=_0x442708[_0x2c6118(0x10f)](_0x28dfeb=>_0x28dfeb['id']!==_0x138e4a);localStorage[_0x2c6118(0x137)](_0x2c6118(0x12e),JSON[_0x2c6118(0x130)](_0x57c5f0)),renderDatabaseLogToUI();}function wipeDatabaseLogTrace(){const _0x5d9f4a=_0x1aea92;localStorage[_0x5d9f4a(0x137)]('saraf_matrix_premium_db',JSON['stringify']([])),renderDatabaseLogToUI();}
+</script>	
+</body>
+</html>
